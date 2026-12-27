@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chef.nalchik — Доставка еды в Нальчик</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2A8C68;
+      --green-deep: #1E6B4F;
+      --green-dark: #164F3A;
+      --orange: #F07A2B;
+      --orange-soft: #F9A15A;
+      --cream: #FBF6EC;
+      --cream-dark: #F3E9D7;
+      --brown: #4A2E1B;
+      --pink: #F4C7C3;
+      --blue: #9CC5D0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. БЕЛАЯ ШАПКА */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: #fff; position: relative; z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(145deg, #FFD37A, #F07A2B);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; box-shadow: 0 4px 10px rgba(240,122,43,0.35);
+    }
+    .brand-name {
+      font-family: 'Fredoka', sans-serif; font-size: 21px; font-weight: 700;
+      line-height: 1; color: var(--orange); letter-spacing: -0.3px;
+    }
+    .brand-name span { display: block; color: var(--green); font-size: 15px; margin-top: 2px; }
+    .top-tagline { display: none; font-size: 12px; color: #9A8B7C; font-weight: 700; }
+    .btn-order-top {
+      background: var(--orange); color: #fff; border: none; border-radius: 50px;
+      padding: 11px 20px; font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 6px 14px rgba(240,122,43,0.35); transition: transform .15s;
+    }
+    .btn-order-top:active { transform: scale(0.96); }
+
+    /* 2. ОРАНЖЕВАЯ ПОЛОСА */
+    .orangebar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 18px; background: var(--orange); color: #fff;
+      box-shadow: 0 4px 12px rgba(240,122,43,0.25);
+    }
+    .cart-wrap {
+      display: flex; align-items: center; gap: 8px;
+      background: transparent; border: none; cursor: pointer; color: #fff;
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 15px;
+    }
+    .cart-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #fff; color: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900;
+    }
+    .ob-nav { display: none; gap: 22px; }
+    .ob-nav a { color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; opacity: 0.95; }
+    .btn-wa {
+      background: #FDE3CE; color: #9A4A18; border-radius: 50px;
+      padding: 8px 16px; font-weight: 900; font-size: 11px;
+      letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none;
+    }
+
+    /* 3. HERO */
+    .hero {
+      position: relative; min-height: 330px; padding: 36px 20px 34px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #fff; overflow: hidden;
+      background: linear-gradient(160deg, #5B3A1E 0%, #2D5A3D 55%, #14332A 100%);
+    }
+    .hero-photo {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      opacity: 0.85; z-index: 0;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(20,50,35,0.25), rgba(20,50,35,0.55));
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
+      text-transform: uppercase; background: rgba(0,0,0,0.35);
+      padding: 5px 14px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: 34px; line-height: 1.03; max-width: 340px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .hero h1 .accent { color: #FFD37A; }
+    .hero-seal {
+      position: absolute; right: 22px; bottom: 24px;
+      width: 76px; height: 76px; border-radius: 50%;
+      background: #fff; color: var(--green-deep);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-family: 'Fredoka', sans-serif; font-weight: 700;
+      font-size: 10px; line-height: 1.1; padding: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transform: rotate(-8deg); z-index: 3;
+    }
+
+    /* 4. НАШИ ХИТЫ */
+    .favorites {
+      position: relative; padding: 30px 16px 20px;
+      background: var(--cream); overflow: hidden;
+    }
+    .doodle { position: absolute; width: 120px; opacity: 0.3; pointer-events: none; }
+    .doodle.l1 { left: -30px; top: 16px; }
+    .doodle.r1 { right: -30px; top: 40px; transform: scaleX(-1); }
+
+    .fav-title {
+      text-align: center; font-family: 'Fredoka', sans-serif;
+      font-weight: 700; font-size: 25px; color: var(--orange);
+      margin-bottom: 20px; position: relative; z-index: 2;
+    }
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 7px; justify-content: center;
+      margin-bottom: 20px; position: relative; z-index: 2;
+    }
+    .filter {
+      background: #fff; border: 1.5px solid #E7D9C4; border-radius: 50px;
+      padding: 7px 14px; font-family: 'Nunito', sans-serif;
+      font-size: 12px; font-weight: 800; color: #7A6854; cursor: pointer;
+      transition: all .2s;
+    }
+    .filter.active {
+      background: var(--green); color: #fff; border-color: var(--green);
+      box-shadow: 0 4px 10px rgba(42,140,104,0.3);
+    }
+
+    .fav-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 14px; position: relative; z-index: 2;
+    }
+    .fav-card {
+      position: relative; background: var(--green);
+      border-radius: 28px 20px 28px 20px; color: #fff; text-align: center;
+      box-shadow: 0 10px 22px rgba(30,107,79,0.3);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform .2s;
+    }
+    .fav-card:nth-child(2n) { border-radius: 20px 28px 20px 28px; background: #359673; }
+    .fav-card:hover { transform: translateY(-4px); }
+    .fav-badge {
+      position: absolute; top: 10px; right: 10px; z-index: 4;
+      background: var(--orange); color: #fff;
+      font-size: 9px; font-weight: 900; padding: 4px 9px; border-radius: 10px;
+    }
+    .fav-photo {
+      width: 100%; height: 140px; background: #fff; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 58px;
+    }
+    .fav-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fav-info { padding: 12px 8px 14px; display: flex; flex-direction: column; flex: 1; }
+    .fav-card h3 {
+      font-family: 'Fredoka', sans-serif; font-size: 14px;
+      font-weight: 700; line-height: 1.15; margin-bottom: 4px;
+    }
+    .fav-card p { font-size: 10px; line-height: 1.3; opacity: 0.85; flex: 1; margin-bottom: 8px; }
+    .fav-price { font-weight: 900; font-size: 17px; color: #FFD37A; margin-bottom: 8px; }
+    .fav-add {
+      background: #fff; color: var(--green-dark); border: none;
+      border-radius: 50px; padding: 8px 12px;
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 11px;
+      cursor: pointer; transition: background .2s;
+    }
+    .fav-add:hover { background: #FFD37A; }
+
+    /* 5. ТРИ КАРТОЧКИ */
+    .trio { padding: 8px 16px 26px; background: var(--cream); }
+    .trio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .trio-card {
+      border-radius: 20px; padding: 14px 8px; text-align: center;
+      min-height: 128px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.07);
+    }
+    .trio-card .em { font-size: 38px; margin-bottom: 6px; line-height: 1; }
+    .trio-card h4 { font-family: 'Fredoka', sans-serif; font-size: 12px; font-weight: 700; color: #3B2A18; }
+    .trio-card span { font-size: 9px; color: #5E4D3B; margin-top: 3px; line-height: 1.2; }
+    .t-blue { background: var(--blue); }
+    .t-cream { background: #EFE0C6; }
+    .t-pink { background: var(--pink); }
+
+    /* 6. ПОДВАЛ */
+    .footer { background: var(--green); color: #fff; padding: 34px 18px 30px; }
+    .footer-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+      max-width: 960px; margin: 0 auto;
+    }
+    .f-brand { font-family: 'Fredoka', sans-serif; font-size: 20px; color: #FFD37A; margin-bottom: 8px; }
+    .f-text { font-size: 12px; opacity: 0.85; line-height: 1.45; }
+    .f-col h5 {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 1px;
+      color: #FFD37A; margin-bottom: 10px;
+    }
+    .f-col a, .f-col p {
+      display: block; font-size: 12px; color: #fff;
+      text-decoration: none; opacity: 0.9; margin-bottom: 6px;
+    }
+    .socials { display: flex; gap: 9px; margin-top: 14px; }
+    .soc {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; text-decoration: none; color: #fff;
+    }
+
+    /* 7. КОРЗИНА */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: flex; align-items: flex-end; justify-content: center; z-index: 100;
+    }
+    .modal.hidden { display: none; }
+    .modal-box {
+      background: var(--cream); width: 100%; max-width: 460px;
+      border-radius: 26px 26px 0 0; padding: 22px 18px 26px;
+      position: relative; max-height: 85vh; overflow-y: auto;
+      animation: up .25s ease;
+    }
+    @keyframes up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .modal-box h2 {
+      font-family: 'Fredoka', sans-serif; font-size: 21px;
+      color: var(--green); margin-bottom: 14px;
+    }
+    .close {
+      position: absolute; top: 14px; right: 14px; background: #fff;
+      border: none; width: 36px; height: 36px; border-radius: 50%;
+      font-size: 17px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .cart-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid #E7D9C4; font-size: 13px; gap: 8px;
+    }
+    .cart-row button {
+      background: var(--orange); color: #fff; border: none;
+      border-radius: 8px; padding: 4px 8px; cursor: pointer; font-size: 12px;
+    }
+    .cart-total { text-align: right; font-weight: 900; font-size: 19px; margin: 16px 0; color: var(--green); }
+    .checkout {
+      width: 100%; background: var(--orange); color: #fff; border: none;
+      border-radius: 50px; padding: 15px; font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 14px; letter-spacing: 0.4px; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(240,122,43,0.35);
+    }
+
+    @media (min-width: 720px) {
+      .topbar { padding: 16px 40px; }
+      .top-tagline { display: block; }
+      .orangebar { padding: 12px 40px; }
+      .ob-nav { display: flex; }
+      .hero { min-height: 440px; }
+      .hero h1 { font-size: 52px; max-width: 620px; }
+      .hero-seal { width: 94px; height: 94px; font-size: 12px; right: 60px; bottom: 40px; }
+      .fav-grid { grid-template-columns: repeat(3, 1fr); max-width: 980px; margin: 0 auto; }
+      .trio-grid { max-width: 980px; margin: 0 auto; }
+      .footer-inner { grid-template-columns: 2fr 1fr 1fr; }
+      .fav-photo { height: 190px; }
+      .fav-title { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. БЕЛАЯ ШАПКА -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🧞‍♂️</div>
+      <div class="brand-name">chef<span>.nalchik</span></div>
+    </div>
+    <div class="top-tagline">Арабская сказка с доставкой · Халяль</div>
+    <a href="#menu" class="btn-order-top">Заказать</a>
+  </header>
+
+  <!-- 2. ОРАНЖЕВАЯ ПОЛОСА -->
+  <div class="orangebar">
+    <button class="cart-wrap" id="cartBtn">
+      <span class="cart-num" id="cartCount">0</span> 🪔 Корзина
+    </button>
+    <nav class="ob-nav">
+      <a href="#menu">Меню</a>
+      <a href="#how">Как заказать</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="https://wa.me/79674224466" target="_blank" class="btn-wa">WhatsApp</a>
+  </div>
+
+  <!-- 3. HERO -->
+  <section class="hero">
+    <div class="hero-photo" style="background-image:url('hero.jpg');"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker">Нальчик · Доставка на ковре-самолёте</div>
+      <h1>Восточная <span class="accent">сказка</span><br>для каждого</h1>
+    </div>
+    <div class="hero-seal">🕌<br>100%<br>Халяль</div>
+  </section>
+
+  <!-- 4. НАШИ ХИТЫ -->
+  <section id="menu" class="favorites">
+    <svg class="doodle l1" viewBox="0 0 100 100" fill="none" stroke="#C89B6E" stroke-width="2">
+      <circle cx="40" cy="40" r="22" />
+      <path d="M18 70 Q40 50 62 70" />
+      <path d="M55 20 L65 10 M75 35 L88 30" />
+      <circle cx="33" cy="35" r="3" fill="#C89B6E" />
+      <circle cx="47" cy="35" r="3" fill="#C89B6E" />
+      <path d="M33 48 Q40 54 47 48" />
+    </svg>
+    <svg class="doodle r1" viewBox="0 0 100 100" fill="none" stroke="#C89B6E" stroke-width="2">
+      <circle cx="40" cy="40" r="22" />
+      <path d="M18 70 Q40 50 62 70" />
+      <path d="M55 20 L65 10 M75 35 L88 30" />
+      <circle cx="33" cy="35" r="3" fill="#C89B6E" />
+      <circle cx="47" cy="35" r="3" fill="#C89B6E" />
+      <path d="M33 48 Q40 54 47 48" />
+    </svg>
+
+    <h2 class="fav-title">Наши хиты</h2>
+
+    <div class="filters">
+      <button class="filter active" data-cat="all">Всё</button>
+      <button class="filter" data-cat="pizza">🍕 Пицца</button>
+      <button class="filter" data-cat="rolls">🍣 Роллы</button>
+      <button class="filter" data-cat="pies">🥟 Пироги</button>
+      <button class="filter" data-cat="snacks">🍔 Закуски</button>
+    </div>
+
+    <div class="fav-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- 5. ТРИ КАРТОЧКИ -->
+  <section class="trio">
+    <div class="trio-grid">
+      <div class="trio-card t-blue">
+        <div class="em">🕌</div><h4>Халяль</h4><span>Чистые продукты</span>
+      </div>
+      <div class="trio-card t-cream">
+        <div class="em">⚡</div><h4>Быстро</h4><span>Ковёр-самолёт</span>
+      </div>
+      <div class="trio-card t-pink">
+        <div class="em">📍</div><h4>Самовывоз</h4><span>Аттоева, 50</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. КАК ЗАКАЗАТЬ -->
+  <section id="how" class="favorites" style="padding-top:0;">
+    <h2 class="fav-title" style="color:var(--green);">Как заказать</h2>
+    <div class="trio-grid">
+      <div class="trio-card" style="background:#fff;">
+        <div class="em">1️⃣</div><h4>Выберите блюда</h4>
+      </div>
+      <div class="trio-card" style="background:#fff;">
+        <div class="em">2️⃣</div><h4>Оформите в WhatsApp</h4>
+      </div>
+      <div class="trio-card" style="background:#fff;">
+        <div class="em">3️⃣</div><h4>Мы доставим</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ПОДВАЛ -->
+  <footer id="contacts" class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="f-brand">🧞‍♂️ chef.nalchik</div>
+        <p class="f-text">Арабская сказка с доставкой по Нальчику. Халяль, свежесть и восточное гостеприимство.</p>
+        <div class="socials">
+          <a href="https://wa.me/79674224466" target="_blank" class="soc">💬</a>
+          <a href="https://wa.me/79674224466" target="_blank" class="soc">📞</a>
+          <a href="https://wa.me/79674224466" target="_blank" class="soc">📍</a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h5>Меню</h5>
+        <a href="#menu">Пицца</a>
+        <a href="#menu">Роллы</a>
+        <a href="#menu">Пироги и хычины</a>
+        <a href="#menu">Закуски</a>
+      </div>
+      <div class="f-col">
+        <h5>Контакты</h5>
+        <a href="https://wa.me/79674224466">+7 967 422-44-66</a>
+        <p>Хасанья, Аттоева, 50</p>
+        <p>Ежедневно 10:00 — 23:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- КОРЗИНА -->
+  <div class="modal hidden" id="cartModal">
+    <div class="modal-box">
+      <button class="close" id="closeCart">✖</button>
+      <h2>🪔 Ваша лампа</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total">Итого: <span id="cartTotal">0</span> ₽</div>
+      <button class="checkout" id="checkoutBtn">Оформить в WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const menu = [
+      { id:1, cat:"pizza", name:"Маргарита Восточная", desc:"Моцарелла, томаты, базилик", price:450, img:"🍕", photo:"pizza1.jpg" },
+      { id:2, cat:"pizza", name:"Мясная сказка", desc:"Говядина халяль, перец, лук", price:590, img:"🍕", photo:"pizza2.jpg" },
+      { id:3, cat:"pizza", name:"Цыплёнок с чесноком", desc:"Курица, чесночный соус, сыр", price:520, img:"🍕", photo:"pizza3.jpg" },
+      { id:4, cat:"pizza", name:"Шаурма-пицца", desc:"Курица, огурцы, соус, сыр", price:550, img:"🍕", photo:"pizza4.jpg" },
+      { id:5, cat:"pizza", name:"Четыре сыра", desc:"Моцарелла, фета, чеддер, пармезан", price:580, img:"🍕", photo:"pizza5.jpg" },
+
+      { id:6, cat:"rolls", name:"Филадельфия с лососем", desc:"Лосось, сыр, огурец, кунжут", price:490, img:"🍣", photo:"roll4.jpg" },
+      { id:7, cat:"rolls", name:"Горячий с креветкой", desc:"Креветка, сыр, панировка", price:460, img:"🍣", photo:"roll2.jpg" },
+      { id:8, cat:"rolls", name:"Запечённый спайси", desc:"Курица, сыр, спайси-соус", price:390, img:"🍣", photo:"roll3.jpg" },
+      { id:9, cat:"rolls", name:"Зелёный с манго", desc:"Авокадо, креветка, манго", price:420, img:"🍣", photo:"roll6.jpg" },
+      { id:10, cat:"rolls", name:"С угрём и кунжутом", desc:"Угорь, огурец, соус унаги", price:520, img:"🍣", photo:"roll5.jpg" },
+      { id:11, cat:"rolls", name:"Запечённый с крабом", desc:"Краб, сыр, соус", price:410, img:"🍣", photo:"roll1.jpg" },
+
+      { id:12, cat:"pies", name:"Пирог с мясом", desc:"Говядина халяль, лук, специи", price:380, img:"🥧", photo:"pie-meat.jpg" },
+      { id:13, cat:"pies", name:"Пирог с сыром и зеленью", desc:"Осетинский сыр, зелень", price:350, img:"🥧", photo:"pie-cheese.jpg" },
+      { id:14, cat:"pies", name:"Хычин с картофелем", desc:"Картофель, сыр, масло", price:160, img:"🥟", photo:"hychin.jpg" },
+      { id:15, cat:"pies", name:"Хачапури с яйцом", desc:"Лодочка с сыром и желтком", price:260, img:"🥟", photo:"khachapuri.jpg" },
+
+      { id:16, cat:"snacks", name:"Бургер с говядиной", desc:"Котлета халяль, сыр, соус", price:290, img:"🍔", photo:"burger.jpg" },
+      { id:17, cat:"snacks", name:"Картофель фри", desc:"С восточными специями", price:150, img:"🍟", photo:"fries.jpg" },
+      { id:18, cat:"snacks", name:"Луковые кольца", desc:"Хрустящие", price:160, img:"🧅", photo:"onion.jpg" },
+      { id:19, cat:"snacks", name:"Соусы", desc:"Сырный, чесночный, BBQ", price:40, img:"🥣", photo:"sauce.jpg" },
+    ];
+
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("chef_cart")) || []; } catch(e) { cart = []; }
+
+    const menuGrid = document.getElementById("menuGrid");
+
+    function renderMenu(cat = "all") {
+      const items = cat === "all" ? menu : menu.filter(m => m.cat === cat);
+      menuGrid.innerHTML = items.map((item, idx) => `
+        <div class="fav-card">
+          ${idx === 0 ? '<span class="fav-badge">Хит</span>' : ''}
+          <div class="fav-photo">
+            <img src="${item.photo}" alt="${item.name}"
+              onerror="this.onerror=null; this.parentElement.innerHTML='<div style=&quot;font-size:58px&quot;>${item.img}</div>';">
+          </div>
+          <div class="fav-info">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="fav-price">${item.price} ₽</div>
+            <button class="fav-add" data-id="${item.id}">В корзину 🪔</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    renderMenu();
+
+    document.querySelectorAll(".filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.cat);
+      });
+    });
+
+    menuGrid.addEventListener("click", e => {
+      if (!e.target.classList.contains("fav-add")) return;
+      const id = Number(e.target.dataset.id);
+      const item = menu.find(m => m.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      saveCart();
+    });
+
+    function saveCart() {
+      try { localStorage.setItem("chef_cart", JSON.stringify(cart)); } catch(e) {}
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+    }
+    updateCartUI();
+
+    const modal = document.getElementById("cartModal");
+    const closeCart = document.getElementById("closeCart");
+    const cartBtn = document.getElementById("cartBtn");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+
+    cartBtn.addEventListener("click", () => {
+      renderCart();
+      modal.classList.remove("hidden");
+    });
+    closeCart.addEventListener("click", () => modal.classList.add("hidden"));
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = "<p style='font-size:13px;color:#7A6854;'>Корзина пуста 🪔</p>";
+        cartTotalEl.textContent = "0";
+        return;
+      }
+      cartItemsEl.innerHTML = cart.map((c, i) => `
+        <div class="cart-row">
+          <span>${c.img} ${c.name} × ${c.qty}</span>
+          <span>${c.price * c.qty} ₽ <button data-i="${i}">✖</button></span>
+        </div>
+      `).join("");
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      cartTotalEl.textContent = total;
+    }
+
+    cartItemsEl.addEventListener("click", e => {
+      if (e.target.tagName === "BUTTON") {
+        const i = Number(e.target.dataset.i);
+        cart.splice(i, 1);
+        saveCart();
+        renderCart();
+      }
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (cart.length === 0) return alert("Корзина пуста 🪔");
+      let text = "Здравствуйте! Заказ с сайта chef.nalchik:%0A";
+      cart.forEach(c => {
+        text += `• ${c.name} × ${c.qty} — ${c.price * c.qty} ₽%0A`;
+      });
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      text += `%0AИтого: ${total} ₽`;
+      window.open(`https://wa.me/79674224466?text=${text}`, "_blank");
+    });
+  </script>
+</body>
+</html>
